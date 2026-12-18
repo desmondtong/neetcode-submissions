@@ -1,0 +1,45 @@
+DIRS = ((1, 0), (0, 1), (-1, 0), (0, -1))
+
+
+class Solution:
+    def solve(self, board: List[List[str]]) -> None:
+        rows = len(board)
+        cols = len(board[0])
+
+        def dfs(r, c):
+            q = [(r, c)]
+            board[r][c] = "#"
+
+            while q:
+                cr, cc = q.pop()
+
+                for dr, dc in DIRS:
+                    nr, nc = cr + dr, cc + dc
+                    if not (0 <= nr < rows and 0 <= nc < cols):
+                        continue
+                    if board[nr][nc] != "O":
+                        continue
+
+                    board[nr][nc] = "#"
+                    q.append((nr, nc))
+
+        # top and bottom border
+        for c in range(cols):
+            if board[0][c] == "O":
+                dfs(0, c)
+            if board[rows - 1][c] == "O":
+                dfs(rows - 1, c)
+
+        # left and right border
+        for r in range(rows):
+            if board[r][0] == "O":
+                dfs(r, 0)
+            if board[r][cols - 1] == "O":
+                dfs(r, cols - 1)
+
+        for r in range(rows):
+            for c in range(cols):
+                if board[r][c] == "O":
+                    board[r][c] = "X"
+                elif board[r][c] == "#":
+                    board[r][c] = "O"
